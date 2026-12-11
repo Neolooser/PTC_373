@@ -4,25 +4,25 @@ Source fonctionnelle figée sur `flutter`, commit `526bffa17049f4ba453c7607f4df4
 
 ## Fonctionnalités accessibles depuis l’application Swift
 
-| Fonctionnalité | Parcours et critères de vérification | Migrée | Vérifiée |
-|---|---|:---:|:---:|
-| Connexion Supabase | Courriel et mot de passe, erreur, restauration par session Supabase, expiration et déconnexion | ☐ | ☐ |
-| Accueil et navigation | Accueil, menu latéral, actions et ordre des sections, retour, thèmes système | ☐ | ☐ |
-| Anniversaires | Données utilisateur, filtre jour/mois, rafraîchissement au retour, cartes et défilement | ☐ | ☐ |
-| Trombinoscope | Carrousel Officiers, CATE, CA1, HDR et SSSM, photos, états vide et erreur | ☐ | ☐ |
-| Organigramme | Sections services, tuteurs, référents et associatif, missions, contacts et visuels | ☐ | ☐ |
-| Annuaire | Recherche, annuaire nominatif, appel, SMS, WhatsApp, e-mail et copie | ☐ | ☐ |
-| Vérifications des engins | Quatre catégories, 21 engins et kits, libellés, liens Forms et accès aux fiches | ☐ | ☐ |
-| Organisation des gardes | Sections et consignes de garde de la source Swift | ☐ | ☐ |
-| Documents PDF | Règlement intérieur embarqué, affichage et zoom, droits sur les fiches distantes | ☐ | ☐ |
-| Compagnie | Besoins du mois et formulaire Google | ☐ | ☐ |
-| Nouveaux Arrivants | Liste, portraits et textes distants, états chargement et erreur | ☐ | ☐ |
-| Lisez-moi et Confidentialités | Contenus et navigation du menu | ☐ | ☐ |
-| Débug | Informations de session et signalement, envoi authentifié via serveur | ☐ | ☐ |
-| Accès Portail | Accès physique actif dans Swift. Validation côté serveur habilité et recette avec simulateur du contrôleur | ☐ | ☐ |
-| Projets natifs et CI | Analyse et tests Flutter, APK Android, compilation iOS sans signature puis validation signée | ☐ | ☐ |
+| Fonctionnalité | Parcours et critères de vérification | Mise en œuvre | Vérification |
+|---|---|---|---|
+| Connexion Supabase | Courriel et mot de passe, erreur, restauration par session Supabase, expiration et déconnexion | Partiel | Validation locale du formulaire et erreur. Session réelle à tester. |
+| Accueil et navigation | Accueil, menu latéral, actions et ordre des sections, retour, thèmes système | Partiel | Navigation gardes et engins vérifiée. Fidélité et thèmes à vérifier sur appareils. |
+| Anniversaires | Données utilisateur, filtre jour/mois, rafraîchissement au retour, cartes et défilement | Client et SQL prêts pour recette | Données Supabase et reprise d’application à tester. |
+| Trombinoscope | Carrousel Officiers, CATE, CA1, HDR et SSSM, photos, états vide et erreur | Client prêt pour recette | Vérifier les cinq catégories, les visuels et les règles Storage. |
+| Organigramme | Sections services, tuteurs, référents et associatif, missions, contacts et visuels | Client et export prêts pour recette | Export contrôlé localement, 25 entrées et 30 images. Recette sur appareil à faire. |
+| Annuaire | Recherche, annuaire nominatif, appel, SMS, WhatsApp, e-mail et copie | Client et SQL prêts pour recette | Autorisations, actions de contact et données réelles à tester. |
+| Vérifications des engins | Quatre catégories, 21 engins et kits, libellés, liens Forms et accès aux fiches | Partiel | Carrousel, libellés et écran PDF indisponible testés. Ouverture Google et fiches réelles à vérifier. |
+| Organisation des gardes | Sections et consignes de garde de la source Swift | Oui | Test Flutter du parcours depuis l’accueil et du défilement. |
+| Documents PDF | Règlement intérieur embarqué, affichage et zoom, droits sur les fiches distantes | Partiel | PDF original intégré. Lecteur et zoom sur appareils à vérifier. Fiches distantes à fournir. |
+| Compagnie | Besoins du mois et lien AGENDIS | Comportement Swift porté | Vérifier AGENDIS sur appareil. Les besoins restent simulés comme dans le Swift. |
+| Nouveaux Arrivants | Liste, portraits et textes distants, états chargement et erreur | Client prêt pour recette | Règles RLS, fichiers et correspondance des textes sur Supabase à tester. |
+| Lisez-moi et Confidentialités | Contenus et navigation du menu | Partiel | Contenus principaux intégrés. Comparaison visuelle à faire. |
+| Débug | Informations de session et signalement, envoi authentifié via serveur | Client, SQL et fonction prêts pour recette | Déploiement de recette, autorisations, débit et destination privée à tester. |
+| Accès Portail | Accès physique actif dans Swift. Validation côté serveur habilité et recette avec simulateur du contrôleur | À migrer | Accès à un contrôleur de recette et contrat d’un service habilité requis. |
+| Projets natifs et CI | Analyse et tests Flutter, APK Android, compilation iOS sans signature puis validation signée | Configurés | Analyse et tests Flutter réussis. État des builds suivi dans la PR. |
 
-Le règlement intérieur est l’unique PDF suivi. La recette des fiches d’engins doit vérifier la disponibilité et les droits des 21 documents distants.
+Le règlement intérieur est l’unique PDF suivi. Le Swift référence 21 autres PDF locaux absents du dépôt. Le client Flutter recherche ces fiches dans un compartiment Supabase privé à provisionner.
 
 ## Fonctionnalités désactivées et code hors parcours
 
@@ -51,6 +51,12 @@ Le menu commente Documents de formation, Remise, Médiathèque, Gazette PTC et �
 - **Google**. Confirmer le partage des dossiers, Sheets et Forms, l’identité serveur de remplacement et les paramètres OAuth applicables. Les tests de données utilisent un espace de recette.
 - **Apple**. Configurer l’équipe, l’identifiant d’application de distribution, les capacités et les profils de provisionnement. Une compilation sans signature exige Xcode sous macOS. Tester les liens et la session sur un iPhone signé.
 - **Android**. Fixer l’identifiant de distribution avant publication. Fournir l’empreinte SHA appropriée pour OAuth si activé et créer la signature de publication dans un coffre CI.
+
+## Vérifications d’ingénierie
+
+- Flutter 3.38.9. `flutter analyze` sans erreur et trois tests Flutter réussis. Les tests couvrent la validation du formulaire de connexion et le retour d’erreur, la navigation et le défilement des gardes, ainsi que le carrousel des engins et le cas d’une fiche PDF indisponible.
+- Le build Android local a atteint Gradle. L’installation automatique du second NDK a saturé le disque. Les compilations Android et simulateur iOS sont lancées via GitHub Actions. L’environnement Linux local ne dispose pas de Xcode.
+- Les contrôles de confidentialité sur Supabase et l’intégration GitHub restent à valider avec les comptes de recette. Voir [la procédure de configuration](mobile/backend/README.md).
 
 ## Inventaire de tous les fichiers Swift
 
