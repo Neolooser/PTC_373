@@ -9,6 +9,7 @@ import 'member_pages.dart';
 import 'new_arrivals.dart';
 import 'organisation_chart.dart';
 import 'personnel_photos.dart';
+import 'portal_dialog.dart';
 import 'vehicle_checks.dart';
 
 class HomePage extends StatelessWidget {
@@ -39,7 +40,20 @@ class HomePage extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Accueil')),
+      appBar: AppBar(
+        title: const Text('Accueil'),
+        actions: [
+          if (members case final repository?)
+            IconButton(
+              tooltip: 'Accès Portail',
+              icon: const Icon(Icons.garage_outlined),
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => PortalDialog(client: repository.client),
+              ),
+            ),
+        ],
+      ),
       drawer: Drawer(
         width: 250,
         child: SafeArea(

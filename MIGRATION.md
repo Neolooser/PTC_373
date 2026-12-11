@@ -19,7 +19,7 @@ Source fonctionnelle figée sur `flutter`, commit `526bffa17049f4ba453c7607f4df4
 | Nouveaux Arrivants | Liste, portraits et textes distants, états chargement et erreur | Client prêt pour recette | Règles RLS, fichiers et correspondance des textes sur Supabase à tester. |
 | Lisez-moi et Confidentialités | Contenus et navigation du menu | Partiel | Contenus principaux intégrés. Comparaison visuelle à faire. |
 | Débug | Informations de session et signalement, envoi authentifié via serveur | Client, SQL et fonction prêts pour recette | Déploiement de recette, autorisations, débit et destination privée à tester. |
-| Accès Portail | Accès physique actif dans Swift. Validation côté serveur habilité et recette avec simulateur du contrôleur | À migrer | Accès à un contrôleur de recette et contrat d’un service habilité requis. |
+| Accès Portail | Accès physique actif dans Swift. Validation côté serveur habilité et recette avec simulateur du contrôleur | Dialogue client et contrat serveur | Service habilité et contrôleur de recette requis. |
 | Projets natifs et CI | Analyse et tests Flutter, APK Android, compilation iOS sans signature puis validation signée | Configurés | Analyse et tests Flutter réussis. État des builds suivi dans la PR. |
 
 Le règlement intérieur est l’unique PDF suivi. Le Swift référence 21 autres PDF locaux absents du dépôt. Le client Flutter recherche ces fiches dans un compartiment Supabase privé à provisionner.
@@ -56,7 +56,7 @@ Le menu commente Documents de formation, Remise, Médiathèque, Gazette PTC et �
 
 - Flutter 3.38.9. `flutter analyze` sans erreur et trois tests Flutter réussis. Les tests couvrent la validation du formulaire de connexion et le retour d’erreur, la navigation et le défilement des gardes, ainsi que le carrousel des engins et le cas d’une fiche PDF indisponible.
 - Le build Android local a atteint Gradle. L’installation automatique du second NDK a saturé le disque. Les compilations Android et simulateur iOS sont lancées via GitHub Actions. L’environnement Linux local ne dispose pas de Xcode.
-- Les contrôles de confidentialité sur Supabase et l’intégration GitHub restent à valider avec les comptes de recette. Voir [la procédure de configuration](mobile/backend/README.md).
+- Les projections SQL ont été vérifiées sur PostgreSQL isolé avec données synthétiques, accès anonyme, deux profils et limite de fréquence. La fonction de signalement passe `deno check`. Les contrôles de confidentialité sur Supabase et l’intégration GitHub restent à valider avec les comptes de recette. Voir [la procédure de configuration](mobile/backend/README.md).
 
 ## Inventaire de tous les fichiers Swift
 
