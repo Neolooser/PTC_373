@@ -1,0 +1,45 @@
+{
+  "Lisez-moi": [
+    {
+      "body": "Bienvenue sur l'application du CIS Pontault-Combault\n\nCette application a été créée dans le but de centraliser tous les outils dont vous pouvez avoir besoin dans votre quotidien à la caserne.\n\nEn pleine évolution, certains onglets et options ne sont pas encore opérationnels, mais le seront sous peu.\n\nN'hésitez pas à nous faire des retours dans l'onglet \"Bug\"."
+    },
+    {
+      "heading": "La Com"
+    }
+  ],
+  "Confidentialité": [
+    {
+      "heading": "Politique de Confidentialité"
+    },
+    {
+      "heading": "Engagement RGPD de la Caserne"
+    },
+    {
+      "body": "En rejoignant notre caserne, vous avez signé un engagement à respecter le Règlement Général sur la Protection des Données (RGPD). Cette politique explique comment nous traitons vos données personnelles, notamment les photos partagées sur l'application."
+    },
+    {
+      "heading": "1. Utilisation des Photos des Membres"
+    },
+    {
+      "body": "• Finalité : Les photos partagées sur l'application sont utilisées uniquement dans le cadre des activités de la caserne.\n\n• Consentement : Votre consentement est recueilli lors de l'inscription.\n\n• Stockage : Les photos sont stockées de manière sécurisée.\n\n• Durée de conservation : Les photos sont conservées tant que vous êtes membre actif."
+    },
+    {
+      "heading": "2. Vos Droits (RGPD)"
+    },
+    {
+      "body": "Conformément au RGPD, vous disposez des droits suivants :\n\n• Accès : Demander une copie de vos données.\n\n• Rectification : Corriger vos informations personnelles.\n\n• Effacement : Supprimer vos données.\n\n• Limitation : Restreindre le traitement de vos données.\n\n• Portabilité : Récupérer vos données.\n\n• Opposition : Vous opposer au traitement de vos données.\n\nContact : Service Communication"
+    },
+    {
+      "heading": "3. Sécurité des Données"
+    },
+    {
+      "body": "Nous mettons en place des mesures techniques et organisationnelles pour protéger vos données contre :\n\n• Les accès non autorisés.\n\n• Les pertes de données.\n\n• Les fuites de données.\n\nLes photos sont chiffrées lors du stockage et du transfert."
+    },
+    {
+      "heading": "4. Modifications de la Politique"
+    },
+    {
+      "body": "Cette politique peut être mise à jour pour refléter les changements législatifs ou les évolutions de l'application."
+    }
+  ]
+}
