@@ -34,6 +34,10 @@ class PersonnelPhotos extends StatelessWidget {
           for (final category in directories.entries)
             Card(
               child: ListTile(
+                leading: Image.asset(
+                  "assets/ranks/${category.key}.png",
+                  width: 48,
+                ),
                 title: Text(category.key),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
@@ -176,11 +180,13 @@ class _PortraitCardState extends State<PortraitCard> {
             child: FutureBuilder(
               future: picture,
               builder: (context, snapshot) {
-                if (snapshot.hasError)
+                if (snapshot.hasError) {
                   return const Icon(Icons.broken_image_outlined);
+                }
                 final bytes = snapshot.data;
-                if (bytes == null)
+                if (bytes == null) {
                   return const Center(child: CircularProgressIndicator());
+                }
                 return Image.memory(
                   bytes,
                   fit: BoxFit.cover,

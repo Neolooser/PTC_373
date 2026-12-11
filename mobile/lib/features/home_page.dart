@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import 'company_page.dart';
 import 'guard_guide.dart';
 import 'information_page.dart';
 import 'member_pages.dart';
+import 'new_arrivals.dart';
+import 'organisation_chart.dart';
 import 'personnel_photos.dart';
 import 'vehicle_checks.dart';
 
@@ -53,6 +56,9 @@ class HomePage extends StatelessWidget {
               for (final page in [
                 ('Lisez-moi', Icons.fact_check_outlined),
                 if (members != null) ('Annuaire', Icons.contact_phone_outlined),
+                ('Compagnie', Icons.groups_outlined),
+                if (members != null)
+                  ('Nouveaux Arrivants', Icons.person_add_alt_outlined),
                 ('Confidentialité', Icons.privacy_tip_outlined),
               ])
                 ListTile(
@@ -63,9 +69,14 @@ class HomePage extends StatelessWidget {
                     navigator.pop();
                     navigator.push(
                       MaterialPageRoute<void>(
-                        builder: (_) => page.$1 == 'Annuaire'
-                            ? DirectoryPage(repository: members!)
-                            : InformationPage(title: page.$1),
+                        builder: (_) => switch (page.$1) {
+                          'Annuaire' => DirectoryPage(repository: members!),
+                          'Compagnie' => const CompanyPage(),
+                          'Nouveaux Arrivants' => NewArrivals(
+                            client: members!.client,
+                          ),
+                          _ => InformationPage(title: page.$1),
+                        },
                       ),
                     );
                   },
@@ -92,7 +103,12 @@ class HomePage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Image.asset('assets/banner.jpg'),
-          link('Verifications des Engins', const VehicleChecks()),
+          link(
+            'Verifications des Engins',
+            VehicleChecks(client: members?.client),
+          ),
+          if (members case final repository?)
+            link('Organigramme', OrganisationChart(client: repository.client)),
           if (members case final repository?)
             link('Trombinoscope', PersonnelPhotos(client: repository.client)),
           link('Règlement intérieur', const RulesPdf()),

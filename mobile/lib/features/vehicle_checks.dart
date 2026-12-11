@@ -1,11 +1,16 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pdfrx/pdfrx.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class VehicleChecks extends StatefulWidget {
-  const VehicleChecks({super.key});
+  const VehicleChecks({super.key, this.client});
+
+  final SupabaseClient? client;
 
   @override
   State<VehicleChecks> createState() => _VehicleChecksState();
@@ -92,6 +97,22 @@ class _VehicleChecksState extends State<VehicleChecks> {
                       child: ListTile(
                         title: Text(vehicle['name'] as String),
                         onTap: () => openForm(vehicle['url'] as String),
+                        trailing: IconButton(
+                          tooltip: 'Fiche PDF',
+                          icon: const Icon(
+                            Icons.picture_as_pdf,
+                            color: Colors.red,
+                          ),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => VehiclePdf(
+                                client: widget.client,
+                                id: vehicle['id'] as String,
+                                title: vehicle['name'] as String,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                 ],
@@ -99,6 +120,46 @@ class _VehicleChecksState extends State<VehicleChecks> {
             ),
           ],
         );
+      },
+    ),
+  );
+}
+
+class VehiclePdf extends StatefulWidget {
+  const VehiclePdf({
+    super.key,
+    required this.client,
+    required this.id,
+    required this.title,
+  });
+
+  final SupabaseClient? client;
+  final String id;
+  final String title;
+
+  @override
+  State<VehiclePdf> createState() => _VehiclePdfState();
+}
+
+class _VehiclePdfState extends State<VehiclePdf> {
+  late final Future<Uint8List>? document = widget.client?.storage
+      .from('FichesEngins')
+      .download('${widget.id}.pdf');
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.title)),
+    body: FutureBuilder(
+      future: document,
+      builder: (context, snapshot) {
+        if (snapshot.hasError || document == null) {
+          return const Center(child: Text('Fiche PDF indisponible.'));
+        }
+        final bytes = snapshot.data;
+        if (bytes == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return PdfViewer.data(bytes, sourceName: '${widget.id}.pdf');
       },
     ),
   );
