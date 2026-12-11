@@ -57,4 +57,49 @@ revoke all on function public.ptc_mobile_birthdays_today() from public, anon, au
 grant execute on function public.ptc_mobile_directory() to authenticated;
 grant execute on function public.ptc_mobile_birthdays_today() to authenticated;
 
+create function public.ptc_mobile_profile()
+returns table (name text, levels text)
+language sql stable security definer
+set search_path = ''
+as $$
+  select u.name::text, u.levels::text
+  from ptc_mobile_private.member_access a
+  join public.users u on u.id::text = a.profile_id
+  where a.auth_id = auth.uid()
+$$;
+
+revoke all on function public.ptc_mobile_profile() from public, anon, authenticated;
+grant execute on function public.ptc_mobile_profile() to authenticated;
+
+create table ptc_mobile_private.report_limits (
+  auth_id uuid primary key references auth.users(id) on delete cascade,
+  available_at timestamptz not null
+);
+alter table ptc_mobile_private.report_limits enable row level security;
+
+create function public.ptc_mobile_claim_report()
+returns boolean
+language plpgsql volatile security definer
+set search_path = ''
+as $$
+begin
+  if not exists (
+    select 1 from ptc_mobile_private.member_access a
+    join public.users u on u.id::text = a.profile_id
+    where a.auth_id = auth.uid()
+  ) then
+    return false;
+  end if;
+
+  insert into ptc_mobile_private.report_limits as limits (auth_id, available_at)
+  values (auth.uid(), now() + interval '1 minute')
+  on conflict (auth_id) do update set available_at = excluded.available_at
+  where limits.available_at <= now();
+  return found;
+end;
+$$;
+
+revoke all on function public.ptc_mobile_claim_report() from public, anon, authenticated;
+grant execute on function public.ptc_mobile_claim_report() to authenticated;
+
 commit;

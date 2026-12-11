@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
 
+import 'account_page.dart';
 import 'company_page.dart';
 import 'guard_guide.dart';
 import 'information_page.dart';
@@ -59,6 +60,7 @@ class HomePage extends StatelessWidget {
                 ('Compagnie', Icons.groups_outlined),
                 if (members != null)
                   ('Nouveaux Arrivants', Icons.person_add_alt_outlined),
+                if (members != null) ('Débug', Icons.bug_report_outlined),
                 ('Confidentialité', Icons.privacy_tip_outlined),
               ])
                 ListTile(
@@ -74,6 +76,10 @@ class HomePage extends StatelessWidget {
                           'Compagnie' => const CompanyPage(),
                           'Nouveaux Arrivants' => NewArrivals(
                             client: members!.client,
+                          ),
+                          'Débug' => AccountPage(
+                            client: members!.client,
+                            signOut: signOut,
                           ),
                           _ => InformationPage(title: page.$1),
                         },
